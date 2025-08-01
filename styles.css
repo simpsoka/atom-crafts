@@ -1,0 +1,208 @@
+/* General Body Styles */
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    margin: 0;
+    background-color: #282c34; /* A common dark theme background */
+    color: #abb2bf; /* A common light text color for dark themes */
+}
+
+h1 {
+    text-align: center;
+    color: #61afef; /* A nice blue for headings */
+}
+
+.container {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    padding: 20px;
+}
+
+/* Editor and Craft Container */
+.editor-container {
+    flex-basis: 50%;
+}
+
+#json-editor {
+    width: 100%;
+    height: 500px;
+    background-color: #21252b;
+    color: #abb2bf;
+    border: 1px solid #181a1f;
+    border-radius: 5px;
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, Courier, monospace;
+    font-size: 14px;
+    padding: 10px;
+    box-sizing: border-box;
+}
+
+#craft-container {
+    flex-basis: 50%;
+    position: relative;
+    overflow: auto;
+    background-color: #21252b;
+    border: 1px solid #181a1f;
+    border-radius: 5px;
+    min-width: 270px;
+}
+
+/* Alert Message */
+.atom-crafts-alert.active {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    padding: 8px;
+    border: 2px solid #929bab;
+    background-color: #c95555;
+    color: white;
+    min-width: 230px;
+    border-radius: 5px;
+}
+
+/* Canvas Styling */
+.atom-crafts-canvas {
+    position: relative;
+    margin-left: 36px; /* line-number-width + padding */
+    margin-top: 58px;  /* cell-height + toolbar-height + padding */
+    margin-right: 36px;
+    padding-right: 1px; /* hack */
+    cursor: pointer;
+}
+
+.atom-crafts-canvas:after {
+    content: ' ';
+    pointer-events: none;
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url("data:image/svg+xml;charset=utf-8;base64,PHN2ZyB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPg0KICA8ZGVmcz4NCiAgICA8cGF0dGVybiBpZD0ic21hbGxHcmlkIiB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHBhdHRlcm5Vbml0cz0idXNlclNwYWNlT25Vc2UiPg0KICAgICAgPHBhdGggZD0iTSAyMCAwIEwgMCAwIDAgMjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0icmdiYSgwLCAwLCAwLCAwLjUpIiBzdHJva2Utd2lkdGg9IjAuNSIvPg0KICAgIDwvcGF0dGVybj4NCiAgICA8cGF0dGVybiBpZD0iZ3JpZCIgd2lkdGg9IjIwMCIgaGVpZ2h0PSIyMDAiIHBhdHRlcm5Vbml0cz0idXNlclNwYWNlT25Vc2UiPg0KICAgICAgPHJlY3Qgd2lkdGg9IjIwMCIgaGVpZ2h0PSIyMDAiIGZpbGw9InVybCgjc21hbGxHcmlkKSIvPg0KICAgICAgPHBhdGggZD0iTSAyMDAgMCBMIDAgMCAwIDIwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJyZ2JhKDAsIDAsIDAsIDAuNSkiIHN0cm9rZS13aWR0aD0iMSIvPg0KICAgIDwvcGF0dGVybj4NCiAgPC9kZWZzPg0KDQogIDxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjZ3JpZCkiIC8+DQo8L3N2Zz4=");
+}
+
+/* Toolbar */
+.atom-crafts-toolbar {
+    height: 30px;
+    width: 100%;
+    border-bottom: 1px solid rgba(0,0,0,0.3);
+    background-color: #21252b;
+    position: absolute;
+    top: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+/* Labels */
+.atom-crafts-labels-cols {
+    z-index: 1000;
+    width: 100%;
+    top: 38px; /* toolbar-height + padding */
+    padding-left: 36px; /* line-number-width + padding */
+    display: flex;
+    position: absolute;
+    background-color: #21252b;
+}
+
+.atom-crafts-labels-cols .line-number {
+    width: 20px; /* cell-height */
+    padding-left: 0;
+    justify-content: center;
+}
+
+.atom-crafts-labels-rows {
+    width: 28px; /* line-number-width */
+    top: 58px; /* toolbar-height + cell-height + padding */
+    position: absolute;
+    left: 0;
+}
+
+.atom-crafts-labels-rows .line-number {
+    display: block;
+    text-align: right;
+    align-items: center;
+}
+
+.line-number {
+    color: #636d83;
+    display: flex;
+    font-size: 14px;
+    padding-left: .5em;
+    white-space: nowrap;
+    opacity: 0.6;
+    height: 20px; /* cell-height */
+    -webkit-font-smoothing: antialiased;
+}
+
+.line-number.active {
+    color: white;
+}
+
+
+/* Palette and Padding Pickers */
+.atom-crafts-palette-picker, .atom-crafts-padding-picker {
+    cursor: pointer;
+    display: block;
+    width: 20px; /* cell-height */
+    height: 20px;
+    border: 2px solid #929bab;
+    border-radius: 3px;
+    padding: 2px;
+    overflow: hidden;
+    margin-left: 8px;
+}
+
+.atom-crafts-palette-picker.open, .atom-crafts-padding-picker.open {
+    display: flex;
+    width: auto;
+    height: auto;
+}
+
+.atom-crafts-palette-picker.open span, .atom-crafts-padding-picker.open span {
+    display: none;
+}
+
+.atom-crafts-palette-picker:hover, .atom-crafts-padding-picker:hover {
+    border-color: white;
+}
+
+.atom-crafts-padding-picker {
+    width: auto;
+    display: flex;
+    align-items: center;
+    padding: 2px 6px;
+}
+
+.palette-color, .padding-option {
+    cursor: pointer;
+    display: none;
+    width: 8px;  /* cell-height - 12px */
+    height: 8px; /* cell-height - 12px */
+    margin: 2px;
+}
+
+.atom-crafts-palette-picker.open .palette-color, .atom-crafts-padding-picker.open .padding-option {
+    display: block;
+}
+
+.palette-color.selected {
+    pointer-events: none;
+    display: block;
+}
+
+.padding-option {
+    border-color: #929bab;
+    border-style: solid;
+    border-width: 0;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.padding-option.left { border-left-width: 2px; }
+.padding-option.right { border-right-width: 2px; }
+.padding-option.top { border-top-width: 2px; }
+.padding-option.bottom { border-bottom-width: 2px; }
+
+.padding-option:hover {
+    border-color: white;
+}
